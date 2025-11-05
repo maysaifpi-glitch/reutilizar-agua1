@@ -505,6 +505,14 @@
             border-radius: 10px;
         }
 
+        /* Estilos para estatísticas */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 20px;
@@ -533,6 +541,14 @@
             
             .material-details {
                 grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: center;
             }
         }
     </style>
@@ -875,97 +891,100 @@
             </div>
         </div>
 
-<div id="doacao" class="content">
-    <h2 style="color: #2c3e50; margin-bottom: 20px;">Cadastro para Doação de Materiais</h2>
-    
-    <div class="form-container">
-        <h3 class="form-title">Informe os materiais que você pode doar</h3>
-        
-        <form id="donationForm">
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="name">Nome Completo *</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">E-mail *</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-            </div>
+        <div id="doacao" class="content">
+            <h2 style="color: #2c3e50; margin-bottom: 20px;">Cadastro para Doação de Materiais</h2>
             
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="phone">Telefone *</label>
-                    <input type="tel" id="phone" name="phone" required>
-                </div>
-                <div class="form-group">
-                    <label for="city">Cidade *</label>
-                    <input type="text" id="city" name="city" required>
-                </div>
-            </div>
-            
-            <div class="form-group">
-                <label for="address">Endereço (opcional)</label>
-                <input type="text" id="address" name="address">
-            </div>
-            
-            <div class="form-group">
-                <label>Materiais para Doação *</label>
-                <div class="selected-materials" id="selectedMaterials">
-                    <div class="no-materials" id="noMaterialsMessage">
-                        Nenhum material selecionado. Clique em "Adicionar Material" para começar.
+            <div class="form-container">
+                <h3 class="form-title">Informe os materiais que você pode doar</h3>
+                
+                <form id="donationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nome Completo *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
                     </div>
-                </div>
-                <button type="button" class="add-material-btn" onclick="addMaterial()">
-                    <span>+</span> Adicionar Material
-                </button>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Telefone *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">Cidade *</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Endereço (opcional)</label>
+                        <input type="text" id="address" name="address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Materiais para Doação *</label>
+                        <div class="selected-materials" id="selectedMaterials">
+                            <div class="no-materials" id="noMaterialsMessage">
+                                Nenhum material selecionado. Clique em "Adicionar Material" para começar.
+                            </div>
+                        </div>
+                        <button type="button" class="add-material-btn" onclick="addMaterial()">
+                            <span>+</span> Adicionar Material
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Observações</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Informações adicionais sobre os materiais, disponibilidade para entrega, etc."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Cadastrar Doação</button>
+                </form>
             </div>
-            
-            <div class="form-group">
-                <label for="notes">Observações</label>
-                <textarea id="notes" name="notes" rows="3" placeholder="Informações adicionais sobre os materiais, disponibilidade para entrega, etc."></textarea>
-            </div>
-            
-            <button type="submit" class="btn">Cadastrar Doação</button>
-        </form>
-    </div>
-</div>
+        </div>
 
         <div id="doacoes" class="content">
             <h2 style="color: #2c3e50; margin-bottom: 20px;">Doações Recebidas</h2>
+            <p style="margin-bottom: 20px; color: #666;">Aqui você vê apenas as doações pendentes de aprovação.</p>
             
             <div class="donations-list" id="donationsList">
-                <!-- As doações serão carregadas aqui via JavaScript -->
+                <!-- As doações ativas serão carregadas aqui -->
             </div>
         </div>
-    </div>
+
         <div id="doadores" class="content">
             <h2 style="color: #2c3e50; margin-bottom: 20px;">📋 Registro Completo de Doadores</h2>
             <p style="margin-bottom: 20px; color: #666;">Aqui você vê todas as doações já realizadas, incluindo as aprovadas.</p>
-    
-        <div class="stats-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
-        <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; text-align: center;">
-            <div style="font-size: 1.5em; font-weight: bold; color: #1976d2;">0</div>
-            <div>Total de Doações</div>
-        </div>
-        <div style="background: #fff3cd; padding: 15px; border-radius: 10px; text-align: center;">
-            <div style="font-size: 1.5em; font-weight: bold; color: #856404;">0</div>
-            <div>Pendentes</div>
-        </div>
-        <div style="background: #d4edda; padding: 15px; border-radius: 10px; text-align: center;">
-            <div style="font-size: 1.5em; font-weight: bold; color: #155724;">0</div>
-            <div>Aprovadas</div>
-        </div>
-        <div style="background: #f8d7da; padding: 15px; border-radius: 10px; text-align: center;">
-            <div style="font-size: 1.5em; font-weight: bold; color: #721c24;">0</div>
-            <div>Anônimas</div>
+            
+            <div class="stats-container">
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.5em; font-weight: bold; color: #1976d2;">0</div>
+                    <div>Total de Doações</div>
+                </div>
+                <div style="background: #fff3cd; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.5em; font-weight: bold; color: #856404;">0</div>
+                    <div>Pendentes</div>
+                </div>
+                <div style="background: #d4edda; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.5em; font-weight: bold; color: #155724;">0</div>
+                    <div>Aprovadas</div>
+                </div>
+                <div style="background: #e8f4fd; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.5em; font-weight: bold; color: #1e88e5;">0</div>
+                    <div>Em Análise</div>
+                </div>
+            </div>
+            
+            <div class="donors-list" id="donorsList">
+                <!-- O registro de doadores será carregado aqui -->
+            </div>
         </div>
     </div>
-    
-    <div class="donors-list" id="donorsList">
-        <!-- O registro de doadores será carregado aqui -->
-    </div>
-</div>
+
     <!-- Template para o formulário de material -->
     <template id="materialTemplate">
         <div class="material-card">
@@ -1005,119 +1024,120 @@
         </div>
     </template>
 
-<script>
-    const API_BASE = 'http://localhost:5000/api';
+    <script>
+        // Sistema 100% Frontend - Funciona no Vercel
+        const STORAGE_KEY = 'waterReuseDonations';
 
-    // Função para alternar entre as abas
-    function showContent(id) {
-        // Esconde todos os conteúdos
-        const contents = document.querySelectorAll('.content');
-        contents.forEach(content => {
-            content.classList.remove('active');
-        });
+        // Função para alternar entre as abas
+        function showContent(id) {
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(content => content.classList.remove('active'));
 
-        // Remove active de todas as tabs
-        const tabs = document.querySelectorAll('.tab');
-        tabs.forEach(tab => {
-            tab.classList.remove('active');
-        });
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
 
-        // Mostra o conteúdo selecionado
-        document.getElementById(id).classList.add('active');
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
 
-        // Marca a tab como ativa
-        event.target.classList.add('active');
-
-        // Carrega o conteúdo específico de cada aba
-        if (id === 'doacoes') {
-            loadActiveDonations();
-        } else if (id === 'doadores') {
-            loadAllDonors();
-            loadStats();
+            if (id === 'doacoes') {
+                loadActiveDonations();
+            } else if (id === 'doadores') {
+                loadAllDonors();
+                loadStats();
+            }
         }
-    }
 
-    // Gerenciamento de materiais no formulário
-    let materialCount = 0;
+        // Gerenciamento de materiais no formulário
+        let materialCount = 0;
 
-    function addMaterial() {
-        const template = document.getElementById('materialTemplate');
-        const clone = template.content.cloneNode(true);
-        const materialCard = clone.querySelector('.material-card');
-        
-        materialCount++;
-        materialCard.querySelector('.material-index').textContent = materialCount;
-        
-        const selectedMaterials = document.getElementById('selectedMaterials');
-        const noMaterialsMessage = document.getElementById('noMaterialsMessage');
-        
-        if (noMaterialsMessage) {
-            noMaterialsMessage.style.display = 'none';
+        function addMaterial() {
+            const template = document.getElementById('materialTemplate');
+            const clone = template.content.cloneNode(true);
+            const materialCard = clone.querySelector('.material-card');
+            
+            materialCount++;
+            materialCard.querySelector('.material-index').textContent = materialCount;
+            
+            const selectedMaterials = document.getElementById('selectedMaterials');
+            const noMaterialsMessage = document.getElementById('noMaterialsMessage');
+            
+            if (noMaterialsMessage) {
+                noMaterialsMessage.style.display = 'none';
+            }
+            
+            selectedMaterials.appendChild(materialCard);
         }
-        
-        selectedMaterials.appendChild(materialCard);
-    }
 
-    function removeMaterial(button) {
-        const materialCard = button.closest('.material-card');
-        materialCard.remove();
-        
-        materialCount--;
-        
-        // Atualizar índices
-        const materialCards = document.querySelectorAll('.material-card');
-        if (materialCards.length === 0) {
-            document.getElementById('noMaterialsMessage').style.display = 'block';
-        } else {
-            materialCards.forEach((card, index) => {
-                card.querySelector('.material-index').textContent = index + 1;
-            });
+        function removeMaterial(button) {
+            const materialCard = button.closest('.material-card');
+            materialCard.remove();
+            
+            materialCount--;
+            
+            const materialCards = document.querySelectorAll('.material-card');
+            if (materialCards.length === 0) {
+                document.getElementById('noMaterialsMessage').style.display = 'block';
+            } else {
+                materialCards.forEach((card, index) => {
+                    card.querySelector('.material-index').textContent = index + 1;
+                });
+            }
         }
-    }
 
-    // Funções para comunicação com a API
-
-    // Carrega apenas doações ativas (não aprovadas)
-    async function loadActiveDonations() {
-        try {
-            const response = await fetch(`${API_BASE}/donations/active`);
-            const donations = await response.json();
-            displayDonations(donations);
-        } catch (error) {
-            console.error('Erro ao carregar doações:', error);
-            document.getElementById('donationsList').innerHTML = `
-                <div class="empty-state">
-                    <i>❌</i>
-                    <h3>Erro ao carregar doações</h3>
-                    <p>Tente recarregar a página.</p>
-                </div>
-            `;
+        // Sistema de armazenamento local
+        function getDonations() {
+            const donations = localStorage.getItem(STORAGE_KEY);
+            return donations ? JSON.parse(donations) : [];
         }
-    }
 
-    // Carrega TODOS os doadores (registro completo)
-    async function loadAllDonors() {
-        try {
-            const response = await fetch(`${API_BASE}/donors`);
-            const donors = await response.json();
+        function saveDonation(donation) {
+            const donations = getDonations();
+            donation.id = Date.now();
+            donation.date = new Date().toLocaleDateString('pt-BR');
+            donation.status = 'Pendente';
+            donations.push(donation);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(donations));
+            return donation.id;
+        }
+
+        function updateDonationStatus(id, status) {
+            const donations = getDonations();
+            const donationIndex = donations.findIndex(d => d.id === id);
+            if (donationIndex !== -1) {
+                donations[donationIndex].status = status;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(donations));
+                return true;
+            }
+            return false;
+        }
+
+        function deleteDonation(id) {
+            const donations = getDonations();
+            const filteredDonations = donations.filter(d => d.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(filteredDonations));
+        }
+
+        // Carregar e exibir doações
+        function loadActiveDonations() {
+            const donations = getDonations();
+            const activeDonations = donations.filter(d => d.status !== 'Aprovada');
+            displayDonations(activeDonations);
+        }
+
+        function loadAllDonors() {
+            const donors = getDonations();
             displayDonors(donors);
-        } catch (error) {
-            console.error('Erro ao carregar doadores:', error);
-            document.getElementById('donorsList').innerHTML = `
-                <div class="empty-state">
-                    <i>❌</i>
-                    <h3>Erro ao carregar registro de doadores</h3>
-                    <p>Tente recarregar a página.</p>
-                </div>
-            `;
         }
-    }
 
-    // Carrega estatísticas
-    async function loadStats() {
-        try {
-            const response = await fetch(`${API_BASE}/stats`);
-            const stats = await response.json();
+        function loadStats() {
+            const donations = getDonations();
+            
+            const stats = {
+                total: donations.length,
+                pending: donations.filter(d => d.status === 'Pendente').length,
+                approved: donations.filter(d => d.status === 'Aprovada').length,
+                in_analysis: donations.filter(d => d.status === 'Em análise').length
+            };
             
             document.querySelector('.stats-container').innerHTML = `
                 <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; text-align: center;">
@@ -1137,301 +1157,242 @@
                     <div>Em Análise</div>
                 </div>
             `;
-        } catch (error) {
-            console.error('Erro ao carregar estatísticas:', error);
         }
-    }
 
-    function displayDonations(donations) {
-        const donationsList = document.getElementById('donationsList');
-        
-        if (donations.length === 0) {
-            donationsList.innerHTML = `
-                <div class="empty-state">
-                    <i>📦</i>
-                    <h3>Nenhuma doação pendente</h3>
-                    <p>Todas as doações foram aprovadas ou estão em análise.</p>
-                </div>
-            `;
-            return;
-        }
-        
-        donationsList.innerHTML = '';
-        
-        donations.forEach(donation => {
-            const donationElement = document.createElement('div');
-            donationElement.className = 'donation-item';
+        function displayDonations(donations) {
+            const donationsList = document.getElementById('donationsList');
             
-            // Construir lista de materiais
-            let materialsHtml = '';
-            if (donation.materials && donation.materials.length > 0) {
-                donation.materials.forEach((material, index) => {
-                    materialsHtml += `
-                        <div class="material-card" style="margin-bottom: 10px;">
-                            <div class="material-name">${material}</div>
-                            <div class="material-details">
-                                <div class="donation-quantity">Quantidade: ${donation.quantities[index]}</div>
-                                <div class="donation-quantity">Condição: ${donation.conditions[index]}</div>
+            if (donations.length === 0) {
+                donationsList.innerHTML = `
+                    <div class="empty-state">
+                        <i>📦</i>
+                        <h3>Nenhuma doação pendente</h3>
+                        <p>Todas as doações foram aprovadas ou estão em análise.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            donationsList.innerHTML = '';
+            
+            donations.forEach(donation => {
+                const donationElement = document.createElement('div');
+                donationElement.className = 'donation-item';
+                
+                let materialsHtml = '';
+                if (donation.materials && donation.materials.length > 0) {
+                    donation.materials.forEach((material, index) => {
+                        materialsHtml += `
+                            <div class="material-card" style="margin-bottom: 10px;">
+                                <div class="material-name">${material}</div>
+                                <div class="material-details">
+                                    <div class="donation-quantity">Quantidade: ${donation.quantities[index]}</div>
+                                    <div class="donation-quantity">Condição: ${donation.conditions[index]}</div>
+                                </div>
                             </div>
-                        </div>
-                    `;
-                });
-            }
-            
-            donationElement.innerHTML = `
-                <div class="donation-header">
-                    <div class="donation-name">${donation.name}</div>
-                    <div class="donation-date">${donation.date}</div>
-                </div>
-                <div>
-                    <strong>Contato:</strong> ${donation.email} | ${donation.phone}
-                </div>
-                <div>
-                    <strong>Cidade:</strong> ${donation.city} ${donation.address ? `| ${donation.address}` : ''}
-                </div>
-                <div style="margin-top: 15px;">
-                    <strong>Materiais doados:</strong>
-                    ${materialsHtml}
-                </div>
-                ${donation.notes ? `<div style="margin-top: 10px;"><strong>Observações:</strong> ${donation.notes}</div>` : ''}
-                <div class="donation-actions">
-                    <span class="donation-status">Status: ${donation.status}</span>
-                    <button class="btn btn-small btn-success" onclick="updateDonationStatus(${donation.id}, 'Aprovada')">Aprovar</button>
-                    <button class="btn btn-small" onclick="updateDonationStatus(${donation.id}, 'Em análise')">Em Análise</button>
-                    <button class="btn btn-small btn-danger" onclick="deleteDonation(${donation.id})">Excluir</button>
-                </div>
-            `;
-            donationsList.appendChild(donationElement);
-        });
-    }
-
-    function displayDonors(donors) {
-        const donorsList = document.getElementById('donorsList');
-        
-        if (donors.length === 0) {
-            donorsList.innerHTML = `
-                <div class="empty-state">
-                    <i>📦</i>
-                    <h3>Nenhuma doação registrada</h3>
-                    <p>As doações aparecerão aqui quando forem cadastradas.</p>
-                </div>
-            `;
-            return;
+                        `;
+                    });
+                }
+                
+                donationElement.innerHTML = `
+                    <div class="donation-header">
+                        <div class="donation-name">${donation.name}</div>
+                        <div class="donation-date">${donation.date}</div>
+                    </div>
+                    <div>
+                        <strong>Contato:</strong> ${donation.email} | ${donation.phone}
+                    </div>
+                    <div>
+                        <strong>Cidade:</strong> ${donation.city} ${donation.address ? `| ${donation.address}` : ''}
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <strong>Materiais doados:</strong>
+                        ${materialsHtml}
+                    </div>
+                    ${donation.notes ? `<div style="margin-top: 10px;"><strong>Observações:</strong> ${donation.notes}</div>` : ''}
+                    <div class="donation-actions">
+                        <span class="donation-status">Status: ${donation.status}</span>
+                        <button class="btn btn-small btn-success" onclick="updateDonationStatus(${donation.id}, 'Aprovada')">Aprovar</button>
+                        <button class="btn btn-small" onclick="updateDonationStatus(${donation.id}, 'Em análise')">Em Análise</button>
+                        <button class="btn btn-small btn-danger" onclick="deleteDonation(${donation.id})">Excluir</button>
+                    </div>
+                `;
+                donationsList.appendChild(donationElement);
+            });
         }
-        
-        donorsList.innerHTML = '';
-        
-        // Ordenar por data (mais recente primeiro)
-        donors.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-        
-        donors.forEach(donor => {
-            const donorElement = document.createElement('div');
-            donorElement.className = 'donation-item';
-            
-            // Cor da borda baseada no status
-            if (donor.status === 'Aprovada') {
-                donorElement.style.borderLeftColor = '#28a745';
-            } else if (donor.status === 'Em análise') {
-                donorElement.style.borderLeftColor = '#ffc107';
-            } else {
-                donorElement.style.borderLeftColor = '#dc3545';
-            }
-            
-            // Construir lista de materiais
-            let materialsHtml = '';
-            if (donor.materials && donor.materials.length > 0) {
-                donor.materials.forEach((material, index) => {
-                    materialsHtml += `
-                        <div class="material-card" style="margin-bottom: 10px;">
-                            <div class="material-name">${material}</div>
-                            <div class="material-details">
-                                <div class="donation-quantity">Quantidade: ${donor.quantities[index]}</div>
-                                <div class="donation-quantity">Condição: ${donor.conditions[index]}</div>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-            
-            donorElement.innerHTML = `
-                <div class="donation-header">
-                    <div class="donation-name">${donor.name}</div>
-                    <div class="donation-date">${donor.date}</div>
-                </div>
-                <div>
-                    <strong>Status:</strong> 
-                    <span style="padding: 2px 8px; border-radius: 12px; font-size: 0.8em; 
-                        ${donor.status === 'Aprovada' ? 'background: #d4edda; color: #155724;' : 
-                          donor.status === 'Em análise' ? 'background: #fff3cd; color: #856404;' : 
-                          'background: #f8d7da; color: #721c24;'}">
-                        ${donor.status}
-                    </span>
-                </div>
-                <div>
-                    <strong>Contato:</strong> ${donor.email} | ${donor.phone}
-                </div>
-                <div>
-                    <strong>Cidade:</strong> ${donor.city} ${donor.address ? `| ${donor.address}` : ''}
-                </div>
-                <div style="margin-top: 15px;">
-                    <strong>Materiais doados:</strong>
-                    ${materialsHtml}
-                </div>
-                ${donor.notes ? `<div style="margin-top: 10px;"><strong>Observações:</strong> ${donor.notes}</div>` : ''}
-            `;
-            donorsList.appendChild(donorElement);
-        });
-    }
 
-    async function updateDonationStatus(donationId, status) {
-        try {
-            const response = await fetch(`${API_BASE}/donations/${donationId}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ status: status })
+        function displayDonors(donors) {
+            const donorsList = document.getElementById('donorsList');
+            
+            if (donors.length === 0) {
+                donorsList.innerHTML = `
+                    <div class="empty-state">
+                        <i>📦</i>
+                        <h3>Nenhuma doação registrada</h3>
+                        <p>As doações aparecerão aqui quando forem cadastradas.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            donorsList.innerHTML = '';
+            
+            donors.sort((a, b) => b.id - a.id);
+            
+            donors.forEach(donor => {
+                const donorElement = document.createElement('div');
+                donorElement.className = 'donation-item';
+                
+                if (donor.status === 'Aprovada') {
+                    donorElement.style.borderLeftColor = '#28a745';
+                } else if (donor.status === 'Em análise') {
+                    donorElement.style.borderLeftColor = '#ffc107';
+                } else {
+                    donorElement.style.borderLeftColor = '#dc3545';
+                }
+                
+                let materialsHtml = '';
+                if (donor.materials && donor.materials.length > 0) {
+                    donor.materials.forEach((material, index) => {
+                        materialsHtml += `
+                            <div class="material-card" style="margin-bottom: 10px;">
+                                <div class="material-name">${material}</div>
+                                <div class="material-details">
+                                    <div class="donation-quantity">Quantidade: ${donor.quantities[index]}</div>
+                                    <div class="donation-quantity">Condição: ${donor.conditions[index]}</div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                
+                donorElement.innerHTML = `
+                    <div class="donation-header">
+                        <div class="donation-name">${donor.name}</div>
+                        <div class="donation-date">${donor.date}</div>
+                    </div>
+                    <div>
+                        <strong>Status:</strong> 
+                        <span style="padding: 2px 8px; border-radius: 12px; font-size: 0.8em; 
+                            ${donor.status === 'Aprovada' ? 'background: #d4edda; color: #155724;' : 
+                              donor.status === 'Em análise' ? 'background: #fff3cd; color: #856404;' : 
+                              'background: #f8d7da; color: #721c24;'}">
+                            ${donor.status}
+                        </span>
+                    </div>
+                    <div>
+                        <strong>Contato:</strong> ${donor.email} | ${donor.phone}
+                    </div>
+                    <div>
+                        <strong>Cidade:</strong> ${donor.city} ${donor.address ? `| ${donor.address}` : ''}
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <strong>Materiais doados:</strong>
+                        ${materialsHtml}
+                    </div>
+                    ${donor.notes ? `<div style="margin-top: 10px;"><strong>Observações:</strong> ${donor.notes}</div>` : ''}
+                `;
+                donorsList.appendChild(donorElement);
+            });
+        }
+
+        // Manipular envio do formulário
+        document.getElementById('donationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const materialCards = document.querySelectorAll('.material-card');
+            if (materialCards.length === 0) {
+                alert('Por favor, adicione pelo menos um material para doação.');
+                return;
+            }
+            
+            const materials = [];
+            const quantities = [];
+            const conditions = [];
+            
+            materialCards.forEach(card => {
+                const materialSelect = card.querySelector('select[name="materials[]"]');
+                const quantityInput = card.querySelector('input[name="quantities[]"]');
+                const conditionSelect = card.querySelector('select[name="conditions[]"]');
+                
+                if (materialSelect && quantityInput && conditionSelect) {
+                    materials.push(materialSelect.value);
+                    quantities.push(quantityInput.value);
+                    conditions.push(conditionSelect.value);
+                }
             });
             
-            if (response.ok) {
-                // Recarrega as doações ativas (a aprovada some da lista)
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const city = document.getElementById('city').value;
+            
+            if (!name || !email || !phone || !city) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            const donationData = {
+                name: name,
+                email: email,
+                phone: phone,
+                city: city,
+                address: document.getElementById('address').value,
+                notes: document.getElementById('notes').value,
+                materials: materials,
+                quantities: quantities,
+                conditions: conditions
+            };
+            
+            const id = saveDonation(donationData);
+            
+            // Limpar formulário
+            this.reset();
+            
+            // Limpar materiais selecionados
+            const selectedMaterials = document.getElementById('selectedMaterials');
+            selectedMaterials.innerHTML = '<div class="no-materials" id="noMaterialsMessage">Nenhum material selecionado. Clique em "Adicionar Material" para começar.</div>';
+            materialCount = 0;
+            
+            alert('Doação cadastrada com sucesso! ID: ' + id);
+            
+            // Atualizar todas as listas
+            loadActiveDonations();
+            loadAllDonors();
+            loadStats();
+            
+            showContent('doacoes');
+        });
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('doacoes').classList.contains('active')) {
                 loadActiveDonations();
-                // Atualiza o registro completo e estatísticas
+            } else if (document.getElementById('doadores').classList.contains('active')) {
+                loadAllDonors();
+                loadStats();
+            }
+        });
+
+        // Funções globais para os botões
+        window.updateDonationStatus = function(donationId, status) {
+            if (updateDonationStatus(donationId, status)) {
+                loadActiveDonations();
                 loadAllDonors();
                 loadStats();
             } else {
                 alert('Erro ao atualizar status da doação');
             }
-        } catch (error) {
-            console.error('Erro:', error);
-            alert('Erro ao atualizar status da doação');
-        }
-    }
-
-    async function deleteDonation(donationId) {
-        if (confirm('Tem certeza que deseja excluir esta doação?')) {
-            try {
-                const response = await fetch(`${API_BASE}/donations/${donationId}`, {
-                    method: 'DELETE'
-                });
-                
-                if (response.ok) {
-                    loadActiveDonations();
-                    loadAllDonors();
-                    loadStats();
-                } else {
-                    alert('Erro ao excluir doação');
-                }
-            } catch (error) {
-                console.error('Erro:', error);
-                alert('Erro ao excluir doação');
-            }
-        }
-    }
-
-    // Manipular envio do formulário - VERSÃO CORRIGIDA
-    document.getElementById('donationForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        // Verificar se há materiais selecionados
-        const materialCards = document.querySelectorAll('.material-card');
-        if (materialCards.length === 0) {
-            alert('Por favor, adicione pelo menos um material para doação.');
-            return;
-        }
-        
-        // Coletar dados dos materiais CORRETAMENTE
-        const materials = [];
-        const quantities = [];
-        const conditions = [];
-        
-        materialCards.forEach(card => {
-            const materialSelect = card.querySelector('select[name="materials[]"]');
-            const quantityInput = card.querySelector('input[name="quantities[]"]');
-            const conditionSelect = card.querySelector('select[name="conditions[]"]');
-            
-            if (materialSelect && quantityInput && conditionSelect) {
-                materials.push(materialSelect.value);
-                quantities.push(quantityInput.value);
-                conditions.push(conditionSelect.value);
-            }
-        });
-        
-        // Verificar se todos os campos obrigatórios estão preenchidos
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const phone = document.getElementById('phone').value;
-        const city = document.getElementById('city').value;
-        
-        if (!name || !email || !phone || !city) {
-            alert('Por favor, preencha todos os campos obrigatórios.');
-            return;
-        }
-        
-        const donationData = {
-            name: name,
-            email: email,
-            phone: phone,
-            city: city,
-            address: document.getElementById('address').value,
-            notes: document.getElementById('notes').value,
-            materials: materials,
-            quantities: quantities,
-            conditions: conditions
         };
-        
-        console.log("Enviando dados:", donationData); // Para debug
-        
-        try {
-            const response = await fetch(`${API_BASE}/donations`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(donationData)
-            });
-            
-            const result = await response.json();
-            console.log("Resposta do servidor:", result); // Para debug
-            
-            if (result.success) {
-                // Limpar formulário
-                this.reset();
-                
-                // Limpar materiais selecionados
-                const selectedMaterials = document.getElementById('selectedMaterials');
-                selectedMaterials.innerHTML = '<div class="no-materials" id="noMaterialsMessage">Nenhum material selecionado. Clique em "Adicionar Material" para começar.</div>';
-                materialCount = 0;
-                
-                // Mostrar mensagem de sucesso
-                alert('Doação cadastrada com sucesso! ID: ' + result.id);
-                
-                // Atualizar todas as listas
+
+        window.deleteDonation = function(donationId) {
+            if (confirm('Tem certeza que deseja excluir esta doação?')) {
+                deleteDonation(donationId);
                 loadActiveDonations();
                 loadAllDonors();
                 loadStats();
-                
-                // Ir para a aba de doações ativas
-                showContent('doacoes');
-            } else {
-                alert('Erro ao cadastrar doação: ' + (result.error || 'Erro desconhecido'));
             }
-        } catch (error) {
-            console.error('Erro:', error);
-            alert('Erro ao cadastrar doação. Verifique se o servidor está rodando em http://localhost:5000');
-        }
-    });
-
-    // Inicializar a página
-    document.addEventListener('DOMContentLoaded', function() {
-        // Carregar conteúdo baseado na aba ativa
-        if (document.getElementById('doacoes').classList.contains('active')) {
-            loadActiveDonations();
-        } else if (document.getElementById('doadores').classList.contains('active')) {
-            loadAllDonors();
-            loadStats();
-        }
-    });
-</script>
+        };
+    </script>
 </body>
 </html>
